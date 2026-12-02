@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proteodyne</title>
+<meta name="description" content="Generator experimental de sunete din secvențe de aminoacizi, pentru relaxare.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="../icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Proteodyne">
+<style>
+:root{
+  --bg:#0b1020; --panel:#121a33; --panel2:#18223f; --line:#26335a; --text:#e7ecff; --muted:#9aa7cf;
+  --acc:#22d3ee; --acc2:#a78bfa; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+.wrap{max-width:720px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+header img{width:36px;height:36px;border-radius:9px}
+header h1{font-size:22px;margin:0;letter-spacing:.3px}
+header .sub{font-size:12px;color:var(--muted)}
+.langb{margin-left:auto;flex:none;min-height:32px!important;padding:4px 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:700}
+.kofi{flex:none;font-size:12px;line-height:1.2;padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text,#e5e7eb);text-decoration:none;background:var(--panel2,#16203d);text-align:center}
+.kofi:active{opacity:.8}
+.note{background:#1b1630;border:1px solid #3b2f63;color:#d9d0ff;border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:12px 0}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:8px}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#04202a;font-size:12px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:12px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:46px;text-align:center}
+button:active{transform:scale(.98)}
+button.sel{border-color:var(--acc);background:#0f3340;box-shadow:0 0 0 1px var(--acc) inset}
+button.primary{background:linear-gradient(135deg,#0891b2,#7c3aed);border:0;font-weight:700}
+button.ghost{background:transparent}
+button.small{min-height:36px;padding:6px 10px;font-size:13px}
+button:disabled{opacity:.45}
+.big{font-size:17px;padding:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid4 .big{padding:10px 4px;font-size:14px}.grid4 .big .ico{font-size:24px}
+.domnote{font-size:13px;color:var(--muted);margin-top:8px}
+.big .ico{font-size:26px;display:block;margin-bottom:2px}
+input[type=text],input[type=search],select{width:100%;background:#0e1530;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+label.lbl{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hidden,[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 9px;border-radius:999px;background:#0e1530;border:1px solid var(--line);color:var(--muted)}
+.stackname{font-size:19px;font-weight:700;margin:2px 0 6px}
+.targets{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.target{display:flex;justify-content:space-between;gap:8px;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.target b{color:var(--acc)}
+.target .rm{min-height:28px;padding:0 9px;font-size:13px}
+.preset{border-left:6px solid var(--c);text-align:left;min-width:0;overflow-wrap:anywhere}
+.preset small{display:block;color:var(--muted);font-size:12px}
+canvas{width:100%;height:190px;display:block;background:#070b18;border-radius:12px;border:1px solid var(--line)}
+audio{width:100%;margin-top:10px}
+.now{display:grid;grid-template-columns:auto minmax(0,1fr) 74px;align-items:center;font-size:13px;color:var(--muted);margin-top:6px;gap:8px;height:20px;line-height:20px;white-space:nowrap;overflow:hidden}.now span{min-width:0;overflow:hidden;text-overflow:ellipsis}.now span:nth-child(2){text-align:center}.now .lb{font-style:normal}@media(max-width:360px){.now .lb{display:none}}.now span:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.now b{color:var(--text)}
+.res{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.res button{text-align:left}
+.res small{color:var(--muted);display:block;font-size:12px}
+.saved{display:flex;gap:6px;align-items:center}
+.saved button.load{flex:1;text-align:left}
+.diag li{font-size:13px;margin:3px 0}
+.diag .ok{color:var(--ok)} .diag .bad{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#0f3340;border:1px solid var(--acc);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.show{opacity:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 0;position:sticky;top:calc(env(safe-area-inset-top));z-index:5;background:var(--bg);padding:6px 0}
+.tabs button{min-height:40px;font-size:14px}
+.gcard{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:var(--r);padding:14px;margin:12px 0}
+.gname{font-size:18px;font-weight:700}
+.gsyn{font-size:14px;margin:0 0 8px}
+.gt{font-size:13px;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}
+.gt b{color:var(--acc)} .gt small{color:var(--muted)} .gt div{color:#c9d2f2;margin-top:2px}
+.ic{width:1.25em;height:1.25em;vertical-align:-.24em;fill:none;stroke:url(#ig);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.big .ico .ic{width:30px;height:30px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 6px #22d3ee55)}
+.grid4 .big .ico .ic{width:28px;height:28px}
+.subtabs button .ic,#grp-row .ic,#btn-share .ic{margin-right:6px}
+.subtabs button.sel .ic,.big.sel .ico .ic{stroke:#fff}
+.modeb{min-height:28px!important;padding:0 9px!important;font-size:12px!important;margin-top:4px;border-radius:999px!important}
+.modeb.inh{border-color:#f472b6!important;color:#f9a8d4}.modeb.sti{border-color:#34d399!important;color:#6ee7b7}
+.seqtag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px;white-space:nowrap}.seqtag.real{border-color:#22d3ee88;color:#67e8f9}
+#np{margin:2px 0 8px}.np-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}#np-q{text-transform:none;letter-spacing:0;color:var(--acc)}#np-name{font-size:19px;font-weight:700;margin-top:3px;line-height:1.25}
+.sizeinfo{font-size:12.5px;color:var(--muted);margin-top:6px}.sizeinfo b{color:var(--acc)}
+.subtabs{position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 2px;padding:4px;border-radius:14px;background:#0e1530;border:1px solid var(--line)}
+.subtabs button{min-height:42px;border:none!important;background:transparent;font-weight:700;font-size:15px;border-radius:10px!important}
+.subtabs button.sel{background:linear-gradient(135deg,#0e7490,#6d28d9);color:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ocard{position:relative;background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:9px 40px 9px 10px;min-height:92px}
+.ocard b{color:var(--acc);font-size:14px}.ocard .on{font-size:12.5px;margin-top:1px}
+.ocard .od{font-size:11.5px;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ocard .ob{position:absolute;right:5px;min-height:30px!important;width:30px;padding:0!important;border-radius:50%!important;font-weight:700}
+.ocard .oq{top:6px;color:var(--acc)}.ocard .oa{top:42px;color:#4ade80;font-size:18px!important}
+.ocard.in{border-color:#4ade80;box-shadow:0 0 0 1px #4ade8055 inset}.ocard.in .oa{background:#14532d;color:#bbf7d0}
+.optbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}.optbar span{flex:1}
+.grp{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+.grp button{flex:0 0 auto;min-height:34px;padding:6px 12px;font-size:13px;border-radius:999px}
+.gh{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:18px 4px 4px}
+.chatlog{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.45}
+.msg.me{align-self:flex-end;background:#0f3340;border:1px solid #155e75}
+.msg.bot{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.msg .gt{margin:6px 0}
+.msg .row{margin-top:8px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sugg button{min-height:32px;padding:4px 10px;font-size:12px;border-radius:999px}
+.chatin{display:flex;gap:8px;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 6px);background:var(--bg);padding:6px 0}
+.chatin input{flex:1}
+.pw{position:relative;display:flex;min-width:0}
+.pw .preset{flex:1;padding-right:44px}
+.qbtn{position:absolute;top:6px;right:6px;min-height:32px!important;width:32px;padding:0!important;border-radius:50%!important;font-weight:700;font-size:15px!important;color:var(--acc)}
+.instbar{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 8px 8px 12px;border-radius:14px;border:1px solid #22d3ee55;background:linear-gradient(135deg,#0e749033,#6d28d933);font-size:14px}
+.instbar>span{flex:1;line-height:1.3}.instbar>span[data-ic]{flex:none;font-size:20px}.instbar button{min-height:36px}
+.inst-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.inst-steps{list-style:none;padding:0;margin:0;counter-reset:st}
+.inst-steps li{counter-increment:st;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.inst-steps li:before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#04121a;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.inst-steps .ic{width:1.3em;height:1.3em}
+.footlink{display:block;margin:10px auto 0;font-size:13px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(3,6,15,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:720px;max-height:88vh;overflow-y:auto;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);overscroll-behavior:contain}
+.sheet-top{display:flex;gap:8px;position:sticky;top:-14px;background:var(--panel);padding:8px 0;margin-top:-8px;z-index:1}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(11,16,32,.96);border-top:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 8px) max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar .nm{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-height:40px;font-size:14px}
+body.hasbar{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
+body.hasbar .toast{bottom:calc(env(safe-area-inset-bottom) + 78px)}
+.mixs{background:#0e1530;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:8px 10px}
+.mixs .hd{display:flex;align-items:center;gap:8px;font-weight:700}
+.mixs .hd span{flex:1;min-width:0}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.abtn{position:absolute;top:44px;right:6px;min-height:32px!important;width:32px;padding:0!important;border-radius:50%!important;font-weight:700;font-size:18px!important;color:#4ade80}
+.pw .preset{min-height:84px}
+.msyn{font-size:13px;margin:6px 0 2px;color:var(--txt,#e5e7eb)}
+.mel{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:6px 0;border-top:1px dashed var(--line)}
+.mel div{flex:1;min-width:0}.mel b{color:var(--acc)}.mel button{min-height:28px!important;width:28px;padding:0!important;border-radius:50%!important;flex:none}
+.mshared{font-size:11px;color:#fbbf24;margin-left:4px}
+.mixsum{font-size:13.5px;margin-top:10px;padding:10px;border-radius:10px;background:#0e1530;border:1px solid var(--line)}
+.mchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 4px 2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
+.mchip button{min-height:24px;width:24px;padding:0;border:0;background:transparent;font-size:12px;color:var(--muted)}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:8px}
+.crumb b{color:var(--text)}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+details summary{cursor:pointer;color:var(--muted);font-size:14px}
+@media (max-width:380px){.grid3{grid-template-columns:1fr 1fr}}
+.pcr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.pcr span:first-child{color:var(--muted)}.pcseq{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px;color:#a5f3fc}.upb{display:flex;flex-direction:column;gap:6px;flex:none}
+</style>
+</head>
+<body>
+<div style="background:#3b2f0d;color:#ffe9a8;padding:8px 12px;font:14px/1.3 system-ui;text-align:center">Pagină de probă: Dinți și Celule Stem. Aplicația ta obișnuită rămâne neschimbată.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+<div class="wrap">
+<header>
+  <img src="../icon-192.png" alt="">
+  <div><h1>Proteodyne</h1><div class="sub">Sunete din secvențe de aminoacizi</div></div>
+  <button class="small langb" id="lang-btn" type="button">EN</button>
+  <a class="kofi" href="https://ko-fi.com/healingsoundsproteodyne" target="_blank" rel="noopener noreferrer" aria-label="Susține proiectul pe Ko-fi">☕ Susține<br>proiectul</a>
+</header>
+
+<nav class="tabs"><button data-view="gen" class="sel">Generator</button><button data-view="chat">Asistent</button><button data-view="guide">Ghid stive</button></nav>
+
+<div id="view-gen">
+<div class="instbar hidden" id="instbar"><span data-ic="phone"></span><span>Pune Proteodyne pe ecranul telefonului, ca o aplicație.</span><button class="small primary" id="inst-open">Arată-mi cum</button><button class="small" id="inst-x" aria-label="Închide">✕</button></div>
+<section class="card" id="potd"><h2><span data-ic="pre"></span> Proteina zilei</h2><div id="potd-body" style="font-size:14px"></div><div class="grid2" style="margin-top:8px"><button class="small primary" id="potd-play">▶ Ascultă</button><button class="small" id="potd-card">Fișa proteinei</button></div></section>
+<nav class="subtabs"><button data-sub="pre"><span data-ic="pre"></span>Predefinite</button><button data-sub="custom" class="sel"><span data-ic="custom"></span>Custom</button></nav>
+<section class="card" id="sec-dom">
+  <h2>Pentru cine generezi</h2>
+  <div class="grid4">
+    <button class="big sel" data-dom="om"><span class="ico" data-ic="om"></span>Om</button>
+    <button class="big" data-dom="plante"><span class="ico" data-ic="plante"></span>Plante</button>
+    <button class="big" data-dom="insecte"><span class="ico" data-ic="insecte"></span>Insecte</button>
+    <button class="big" data-dom="animale"><span class="ico" data-ic="animale"></span>Animale</button>
+  </div>
+  <div class="domnote" id="dom-note"></div>
+</section>
+<div id="sub-custom">
+<!-- PAS 1 -->
+<section class="card" id="sec-sex">
+  <h2><span class="step">1</span> Pentru cine este sesiunea</h2>
+  <div class="grid3">
+    <button class="big" data-sex="F"><span class="ico" data-ic="F"></span>Femeie</button>
+    <button class="big" data-sex="M"><span class="ico" data-ic="M"></span>Bărbat</button>
+    <button class="big" data-sex="U"><span class="ico" data-ic="U"></span>Universal</button>
+  </div>
+  <label class="lbl">Vârstă (ajustează tempo și timbru)</label>
+  <div class="grid3" id="age-row">
+    <button class="small" data-age="copil">Copil</button>
+    <button class="small sel" data-age="adult">Adult</button>
+    <button class="small" data-age="senior">Senior</button>
+  </div>
+</section>
+
+<!-- PAS 2 -->
+<section class="card hidden" id="sec-cat">
+  <h2><span class="step">2</span> Alege zona sau caută</h2>
+  <input type="search" id="search" placeholder="Caută boală, disfuncție sau problemă (ex. insomnie, artroză, imunitate)" autocomplete="off">
+  <div class="res" id="search-res"></div>
+  <div class="grid2" style="margin-top:10px" id="cat-row">
+    <button class="big" data-cat="organe"><span class="ico" data-ic="heart"></span>Organe</button>
+    <button class="big" data-cat="sisteme"><span class="ico" data-ic="brain"></span>Sisteme</button>
+    <button class="big" data-cat="musculo"><span class="ico" data-ic="bone"></span>Musculoscheletic</button>
+    <button class="big" data-cat="sange"><span class="ico" data-ic="drop"></span>Sânge</button>
+  </div>
+</section>
+
+<!-- PAS 3 -->
+<section class="card hidden" id="sec-part">
+  <h2><span class="step">3</span> <span id="part-title">Alege</span></h2>
+  <div class="grid2" id="part-row"></div>
+</section>
+
+<!-- PAS 4 -->
+<section class="card hidden" id="sec-act">
+  <h2><span class="step">4</span> Ce vrei să lucrezi</h2>
+  <div class="crumb" id="act-crumb"></div>
+  <div class="grid2" id="act-row"></div>
+</section>
+
+<section class="card hidden" id="sec-opts">
+  <h2>Alege ce intră în stivă</h2>
+  <div class="optbar"><span id="opt-hint">Apasă + pe ce vrei să adaugi. ? îți spune ce face.</span><button class="small" id="opt-all">+ Toate</button></div>
+  <div class="opts" id="opt-row"></div>
+</section>
+<section class="card" id="sec-up">
+  <h2>Caută în UniProt</h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 8px">Scrie numele sau codul unei proteine și adaug-o în stiva ta, cu secvența ei reală. Căutarea are nevoie de internet. Ce adaugi rămâne în telefon și merge apoi și fără internet.</p>
+  <div class="row"><input type="search" id="up-q" placeholder="Nume sau cod (ex. insulin, collagen, P01308)" autocomplete="off" style="flex:1"><button class="primary" id="up-go">Caută</button></div>
+  <div class="grid2" style="margin-top:8px;align-items:center"><select id="up-org" aria-label="Organism"><option value="9606">Om</option><option value="">Toate organismele</option><option value="9913">Vacă</option><option value="9823">Porc</option><option value="9031">Găină</option><option value="9615">Câine</option><option value="9685">Pisică</option><option value="7460">Albină</option><option value="4081">Roșie</option><option value="4113">Cartof</option><option value="4577">Porumb</option><option value="4565">Grâu</option><option value="29760">Viță-de-vie</option></select><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="up-rev" checked> Doar proteine verificate</label></div>
+  <div class="targets" id="up-res" style="margin-top:8px"></div>
+  <div id="up-mine"></div>
+</section>
+</div>
+<div id="sub-pre" class="hidden">
+<!-- STIVE PREDEFINITE -->
+<section class="card" id="sec-presets">
+  <h2 id="presets-h">Stive predefinite</h2>
+  <div class="grid3" id="sex-row2" style="margin-bottom:8px"><button class="small" data-sex2="F">♀ Femeie</button><button class="small" data-sex2="M">♂ Bărbat</button><button class="small" data-sex2="U">⚥ Universal</button></div>
+  <div class="grp" id="grp-row"></div>
+  <div class="grid2" id="preset-row"></div>
+</section>
+
+</div>
+<!-- STIVA CURENTĂ -->
+<section class="card hidden" id="sec-stack">
+  <h2>Stiva curentă <button class="small qbtn" id="stack-q" style="position:static;margin-left:auto" aria-label="Explicație">?</button></h2>
+  <div class="stackname" id="stack-name"></div>
+  <div class="chips" id="stack-chips"></div>
+  <div class="msyn" id="stack-syn"></div>
+  <div class="targets" id="stack-targets"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="primary" style="flex:1" id="btn-gen">▶ Redă</button>
+  </div>
+  <div class="grid2" style="margin-top:8px"><button class="small" id="btn-mood">Preset potrivit</button><button class="small" id="btn-addmix">+ Adaugă în combinație</button></div>
+  <label class="lbl" for="save-name" style="margin-top:10px;display:block">Numele stivei (îl poți schimba înainte să salvezi)</label>
+  <div class="row" style="margin-top:4px">
+    <input type="text" id="save-name" maxlength="40" placeholder="Nume pentru salvare (ex. Refacere Spate)" style="flex:1;min-width:0">
+    <button id="btn-save">Salvează stiva</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="small ghost" id="btn-del-stack" style="flex:1">Șterge stiva</button></div>
+</section>
+
+<section class="card" id="sec-mix">
+  <h2>Combinație <span class="chip" id="mix-count" style="margin-left:auto"></span></h2>
+  <p style="font-size:13px;color:var(--muted);margin:0 0 6px">Apasă <b style="color:#4ade80">+</b> pe orice stivă ca s-o pui aici, una peste alta (de exemplu 2–3 organe sau stive din domenii diferite). Le generezi apoi într-un singur audio. Poți scoate o stivă întreagă sau doar un element.</p>
+  <div id="mix-list" class="targets"></div>
+  <div id="mix-sum"></div>
+  <div class="row" style="margin-top:10px"><button class="primary" style="flex:1" id="btn-mix-play">▶ Redă combinația</button></div>
+  <div class="grid2" style="margin-top:8px"><button class="small" id="btn-mix-save">Salvează combinația</button><button class="small" id="btn-mix-clear">Golește</button></div>
+</section>
+<!-- PLAYER -->
+<section class="card" id="sec-player">
+  <h2>Player</h2>
+  <div id="np"><div class="np-top"><span id="np-l">Stiva aleasă</span><span class="chip" id="np-q"></span></div><div id="np-name">Alege o stivă</div></div>
+  <canvas id="viz" width="1200" height="340"></canvas>
+  <div class="now"><span><i class="lb">Țintă: </i><b id="now-target">–</b></span><span><b id="now-aa">–</b></span><span><b id="now-hz">–</b></span></div>
+  <button class="primary" id="np-play" style="width:100%;margin-top:8px;font-size:17px;padding:13px">▶ Redă</button>
+  <audio id="audio" controls playsinline preload="auto" style="margin-top:8px"></audio>
+  <div class="sizeinfo" id="plan-info"></div>
+  <div style="margin-top:8px"><label class="lbl" for="bpm">Viteză: <b id="bpm-v">252</b> BPM (×<b id="bpm-x">3</b>)</label><input type="range" id="bpm" min="252" max="504" step="6" value="252" style="width:100%"></div>
+  <div style="display:none"><label class="lbl">Volum: <b id="vol-v">80</b>%</label><input type="range" id="vol" min="10" max="100" value="80">
+    <select id="timbre"><option value="sinus" selected>Blând</option></select>
+    <select id="dur"><option value="0" selected>Stiva completă</option></select>
+    <select id="tune"><option value="stern" selected>Sternheimer</option></select>
+    <input type="checkbox" id="loop"></div>
+  <div style="display:none"><label class="lbl">Calitate sunet</label>
+      <select id="qual">
+        <option value="std">Standard 16-bit</option>
+        <option value="hi" selected>Studio 24-bit</option>
+      </select></div>
+  <div class="sizeinfo" id="size-info"></div>
+  <label class="lbl"><input type="checkbox" id="drone" checked> Fundal armonic (dronă)</label>
+  <div class="grid2" style="margin-top:8px">
+    <button id="btn-test" class="small" style="display:none">Test sunet</button>
+    <button id="btn-wav" class="small" disabled>Export .wav</button>
+    <button id="btn-mid" class="small" disabled>Export .mid</button>
+  </div>
+  <div id="exp-choice" style="margin-top:8px;font-size:13.5px"></div>
+  <label class="lbl" for="fname" style="margin-top:10px;display:block">Numele fișierului audio</label>
+  <div style="display:flex;gap:8px;margin-top:4px"><input id="fname" type="text" maxlength="60" placeholder="ex. somn-liniștit" style="flex:1;min-width:0"><button id="btn-share" class="small" disabled><span data-ic="share"></span>Salvează / Trimite</button></div>
+  <div class="hint" id="save-hint" style="font-size:12.5px;color:var(--muted);margin-top:6px">Export .wav pune fișierul în folderul Descărcări (Download) al telefonului: în aplicația Fișiere, deschide Descărcări. Cu „Salvează / Trimite” alegi tu unde îl salvezi (Fișiere, Drive, WhatsApp...).</div>
+</section>
+
+<!-- STIVELE MELE -->
+<section class="card" id="sec-mine">
+  <h2>Stivele mele</h2>
+  <div id="mine-list" class="res"></div>
+  <div class="row" style="margin-top:8px">
+    <button class="small" id="btn-export-json">Export listă</button>
+    <label class="btn small" style="min-height:36px;padding:8px 10px;font-size:13px">Import listă<input type="file" id="import-json" accept="application/json,.json" hidden></label>
+  </div>
+</section>
+
+<!-- DIAGNOSTIC -->
+<section class="card">
+  <h2>Diagnostic funcții</h2>
+  <button class="small" id="btn-diag">Rulează testele</button>
+  <ul class="diag" id="diag"></ul>
+</section>
+
+<details class="card">
+  <summary>Cum funcționează</summary>
+  <p style="font-size:14px;color:var(--muted)">Fiecare aminoacid are o masă moleculară. Aplicația transformă masa într-o frecvență (prin octave, inspirat de ideea „proteodiilor” a lui J. Sternheimer) și (în modul „Pentatonic calm”) o potrivește pe o gamă pentatonică, ca melodia să sune plăcut. În modul „Sternheimer” folosește tabelul de note din brevetul lui: glicina este La grav, 220 Hz, pe gama cromatică temperată. O stivă leagă mai multe secvențe una după alta. Sunetul se calculează direct pe telefon ca fișier WAV (44,1 kHz, 16-bit, mono), deci merge și fără internet.</p>
+  <p style="font-size:14px;color:var(--muted)">Aplicația folosește secvențele reale, complete, din baza de date UniProt, pentru 519 de proteine. Fiecare proteină se cântă de la primul la ultimul aminoacid, iar stivele lungi se împart în părți care continuă una după alta. Poți adăuga și alte proteine cu „Caută în UniProt”. Fiecare țintă are un cod de note: „stimulare” sau „inhibare” (tabelul în oglindă din brevetul lui Sternheimer), pe care îl poți schimba.</p>
+</details>
+
+</div>
+
+<div id="view-chat" class="hidden">
+  <section class="card">
+    <h2>Asistent stive</h2>
+    <p style="font-size:14px;color:var(--muted);margin:0">Scrie cu cuvintele tale ce nevoie ai (ex. „nu dorm bine și am dureri de spate”). Asistentul alege țintele potrivite din bibliotecă, îți explică fiecare element și ce reprezintă împreună. Poți apoi scrie „adaugă BDNF”, „scoate OXT”, „mai calm”, „mai alert” sau „ce este NRF2?”. Funcționează direct pe telefon, fără internet.</p>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Cu internet, poți scrie și „caută insulin” sau „caută sleep”. Asistentul caută în baza de date UniProt și îți formează o stivă din proteinele găsite, cu secvențele lor reale.</p>
+    <div class="chatlog" id="chatlog"></div>
+    <div class="chatin"><input type="text" id="chat-q" placeholder="Scrie nevoia ta…" autocomplete="off"><button class="primary" id="chat-send">Trimite</button></div>
+    <div id="chat-quota" style="font-size:12px;margin-top:4px;color:#94a3b8"></div>
+    <button class="small ghost" id="chat-clear" style="margin-top:4px">Șterge conversația</button>
+  </section>
+  <section class="card hidden" id="sec-req">
+    <h2>Ce caută oamenii</h2>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 8px">Temele cerute Asistentului de toți cei care folosesc aplicația. Se adună anonim doar tema găsită, niciodată textul scris de tine.</p>
+    <div class="lbl" style="margin-top:6px">Ultimele 10 cereri</div>
+    <div id="req-recent"></div>
+    <div class="lbl" style="margin-top:12px" id="req-top-h">Top 10 din toate timpurile</div>
+    <div id="req-top"></div>
+    <div id="req-note" style="font-size:12px;color:#94a3b8;margin-top:8px"></div>
+  </section>
+</div>
+<div id="view-guide" class="hidden">
+  <section class="card">
+    <h2>Ghid stive</h2>
+    <p style="font-size:14px;color:var(--muted);margin:0">Pentru fiecare stivă găsești ce este și ce face fiecare proteină în corp (rolul biologic cunoscut) și tema comună a stivei. Tema descrie ce reprezintă combinația, nu un efect dovedit al ascultării.</p>
+  </section>
+  <input type="search" id="guide-q" placeholder="Caută o stivă, o proteină sau o problemă (ex. somn, BDNF, spate)" autocomplete="off" style="margin:6px 0 4px">
+  <div id="guide-empty" class="gh" hidden>Nicio stivă găsită</div>
+  <div id="mine-guide"></div>
+  <div id="guide-list"></div>
+  <section class="card">
+    <h2>Toate țintele (A–Z)</h2>
+    <input type="search" id="gloss-q" placeholder="Caută o proteină sau un rol (ex. somn, colagen, fier)">
+    <div id="gloss" style="margin-top:8px"></div>
+  </section>
+</div>
+
+<details class="note" id="howuse" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum se folosește aplicația</summary><ol style="margin:10px 0 0;padding-left:22px;display:grid;gap:8px"><li>Alege o stivă: din Predefinite (pe teme), din Custom (îți construiești tu una) sau scrie ce cauți în Asistent.</li><li>Apasă Redă. Sunetul se pregătește singur în câteva secunde, apoi butonul devine Pauză.</li><li>Deasupra playerului vezi ce se redă și calitatea sunetului. Sub el vezi etapa curentă și proteinele care se cântă.</li><li>Stivele lungi se redau în părți de cel mult 10 minute, care continuă singure una după alta. Aplicația ține minte unde ai rămas.</li><li>Cu bara „Viteză” alegi ritmul: de la 252 BPM, cam 4 note pe secundă, până la 504 BPM, de două ori mai repede.</li><li>Semnul ? îți explică ce face o stivă sau o proteină. Semnul + pune stiva în Combinație, ca să asculți mai multe una după alta.</li><li>Dă stivei un nume și apasă „Salvează stiva”. O găsești apoi la „Stivele mele”.</li><li>Cu Export .wav sau „Salvează / Trimite” păstrezi sunetul ca fișier, ca să îl asculți și în afara aplicației.</li></ol></details>
+<details class="note" id="howto" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum să asculți</summary><p style="margin:10px 0 6px">Câteva sugestii simple, pornind de la metoda lui Joël Sternheimer, ca să te bucuri cât mai mult de fiecare ascultare.</p><ul style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Alege o singură temă pe sesiune. O stivă ascultată cu atenție face mai mult decât mai multe ascultate pe fugă.</li><li>Potrivit metodei lui Sternheimer, melodia unei proteine este secvența ei întreagă, de aceea este ideal să o asculți pe toată, de la început până la sfârșit. Dacă nu ai timp pentru toată stiva, oprește-te oricând și continuă altă dată, de unde ai rămas.</li><li>Stivele lungi se redau în părți de cel mult 10 minute, care continuă singure una după alta. Nimic nu se taie: aceeași melodie, împărțită doar pentru player.</li><li>Aplicația ține minte la ce etapă ai rămas la fiecare stivă. Data viitoare apeși Redă și continui de acolo, până parcurgi toată secvența. Cu „De la început” o reiei oricând.</li><li>Adaptează ascultarea după programul tău. Poți face pauze oricând. Dacă nu te simți bine sau nu mai ai timp, oprește-te liniștit și continuă altă dată, de unde ai rămas.</li><li>Viteza pornește de la 252 BPM, adică aproximativ 4 note pe secundă. Cu bara „Viteză” poți urca până la 504 BPM, de două ori mai repede, cu notele încă ușor de distins.</li><li>Mai bine puțin în fiecare zi decât mult dintr-odată. Alege un moment fix, de exemplu dimineața sau seara.</li><li>Găsește un loc liniștit, stai comod, închide ochii și respiră lent. Lasă melodia să curgă fără să o analizezi.</li><li>Folosește căști sau un difuzor bun, la volum mic spre mediu, cât să fie plăcut.</li><li>Ghidează-te după cum te simți. Cât timp melodia îți place, ascult-o. Când simți că e destul, fă o pauză și revino altă dată. Așa recomanda și Sternheimer.</li><li>Pentru plante și animale, pune sunetul la un difuzor, la volum mic, câteva minute pe zi.</li><li>Poți nota într-un jurnal ce ai ascultat și cum te-ai simțit, ca să vezi ce ți se potrivește.</li><li>Folosește aplicația alături de un stil de viață sănătos și de tratamentul recomandat de medic.</li></ul></details>
+<details class="note" id="legal" style="margin-top:14px"><summary style="cursor:pointer;color:var(--acc)"><b>Notă:</b> <span style="font-weight:400;color:#d9d0ff">instrument experimental, nu înlocuiește tratamentul medical</span></summary><div style="margin-top:8px">Proteodyne este un instrument experimental de sunet, inspirat de cercetările lui Joël Sternheimer despre „proteodii”. Ipoteza lui este că o melodie construită din secvența de aminoacizi a unei proteine ar putea stimula, țintit, producerea acelei proteine în organism. Ipoteza nu este dovedită științific: aplicația nu are efect terapeutic demonstrat și nu înlocuiește tratamentul sau sfatul medicului ori al medicului veterinar. Fiecare o folosește pe propria răspundere. Ascultă la volum moderat.</div></details>
+<button class="small footlink" id="inst-foot"><span data-ic="phone"></span> Cum instalez aplicația pe telefon</button>
+<footer>Proteodyne • instrument experimental de sunet și relaxare • nu este un dispozitiv medical<br>Secvențe de proteine: <a href="https://www.uniprot.org" target="_blank" rel="noopener" style="color:var(--acc)">UniProt</a> (licență CC BY 4.0)<br>Contact: <a href="mailto:proteodyne@gmail.com" style="color:var(--acc)">proteodyne@gmail.com</a></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="pc" hidden><div class="sheet-in"><div class="sheet-top"><button class="small" id="pc-back">← Înapoi</button><b style="flex:1;align-self:center;text-align:center">Fișa proteinei</b></div><div id="pc-body"></div></div></div>
+<div class="sheet" id="inst" hidden><div class="sheet-in">
+  <div class="sheet-top"><button class="small" id="inst-back">← Înapoi</button><b style="flex:1;align-self:center;text-align:center">Instalează pe telefon</b></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Durează 10 secunde. După instalare, Proteodyne se deschide ca o aplicație și merge și fără internet.</p>
+  <div class="inst-tabs"><button data-os="ios">iPhone / iPad</button><button data-os="android">Android</button></div>
+  <ol class="inst-steps" id="inst-ios"></ol>
+  <ol class="inst-steps hidden" id="inst-android"></ol>
+  <button class="primary hidden" id="inst-now" style="width:100%;margin-top:12px">Instalează acum</button>
+</div></div>
+<div class="sheet" id="sheet" hidden><div class="sheet-in" id="sheet-in">
+  <div class="sheet-top"><button class="small" id="sheet-back">← Înapoi</button><button class="small primary" id="sheet-load" style="flex:1">Încarcă + preset</button><button class="small" id="sheet-mix">+ Combinație</button></div>
+  <div id="sheet-body"></div>
+</div></div>
+<div class="bar" id="bar" hidden><div class="bar-in">
+  <span class="nm" id="bar-name"></span>
+  <button class="small" id="bar-info" aria-label="Explicație">?</button>
+  <button class="small" id="bar-add" aria-label="Adaugă în combinație">+</button>
+  <button class="small" id="bar-view">Vezi</button>
+  <button class="small primary" id="bar-play">▶ Redă</button>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
