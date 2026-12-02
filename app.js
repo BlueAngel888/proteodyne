@@ -1656,6 +1656,7 @@ S.sub='custom';
 function setSub(v){S.sub=v; document.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('sel',b.dataset.sub===v));
   $('sub-custom').classList.toggle('hidden',v!=='custom'); $('sub-pre').classList.toggle('hidden',v!=='pre'); if(v==='custom'&&S.dom!=='om') renderOpts()}
 document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>setSub(b.dataset.sub));
+setSub('pre');
 function optGenes(){
   if(S.dom!=='om'){const o=[]; PRESETS.filter(p=>p.dom===S.dom).forEach(p=>p.g.forEach(g=>{if(!o.includes(g)) o.push(g)})); return o}
   if(!S.part) return [];
@@ -1919,5 +1920,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dat
 $('gloss-q').addEventListener('input',e=>renderGloss(e.target.value));
 [renderGroups,renderGuide,renderMineGuide,renderMix,initChat,renderPresets,renderMine,syncLabels,fitCanvas].forEach(f=>{try{f()}catch(e){console.error(e); window.pdFail&&pdFail(f.name+': '+e.message)}}); requestAnimationFrame(draw); window.PD_READY=true;
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  const hadCtl=!!navigator.serviceWorker.controller; let swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadCtl&&!swReloaded){ swReloaded=true; location.reload() } });
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}));
 }
