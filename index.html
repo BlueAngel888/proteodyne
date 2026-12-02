@@ -291,15 +291,15 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
     <select id="dur"><option value="0" selected>Stiva completă</option></select>
     <select id="tune"><option value="stern" selected>Sternheimer</option></select>
     <input type="checkbox" id="loop"></div>
-  <div style="margin-top:6px"><label class="lbl">Calitate sunet</label>
+  <div style="display:none"><label class="lbl">Calitate sunet</label>
       <select id="qual">
         <option value="std">Standard 16-bit</option>
         <option value="hi" selected>Studio 24-bit</option>
       </select></div>
   <div class="sizeinfo" id="size-info"></div>
   <label class="lbl"><input type="checkbox" id="drone" checked> Fundal armonic (dronă)</label>
-  <div class="grid3" style="margin-top:8px">
-    <button id="btn-test" class="small">Test sunet</button>
+  <div class="grid2" style="margin-top:8px">
+    <button id="btn-test" class="small" style="display:none">Test sunet</button>
     <button id="btn-wav" class="small" disabled>Export .wav</button>
     <button id="btn-mid" class="small" disabled>Export .mid</button>
   </div>

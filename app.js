@@ -1392,7 +1392,7 @@ async function expAll(kind,g,n){
   try{ for(let i=1;i<=n;i++){ el.textContent=L('Pregătesc partea ','Preparing part ')+i+L(' din ',' of ')+n+'…'; await new Promise(r=>setTimeout(r,80));
       const r=synth(g,o,pos), blob=r.f32?wav24(r.f32):wavBlob(r.pcm); pos=S.nextPos; download(blob,base+'-'+pad(i)+L('-din-','-of-')+pad(n)+'.wav'); done++; if(!pos) break; await new Promise(r=>setTimeout(r,1200)) }
     el.textContent=L('Gata: am salvat ','Done: saved ')+done+L(' fișiere în Descărcări.',' files to Downloads.') }
-  catch(e){ el.textContent=L('Exportul s-a oprit la partea ','The export stopped at part ')+(done+1)+L('. Încearcă o durată mai mică pe parte sau calitatea Standard.','. Try a shorter part duration or Standard quality.') }
+  catch(e){ el.textContent=L('Exportul s-a oprit la partea ','The export stopped at part ')+(done+1)+L('. Încearcă din nou.','. Please try again.') }
   S.plan=keep.plan; S.nextPos=keep.next; S.exporting=false;
 }
 $('btn-wav').onclick=()=>expAsk('wav');
@@ -1734,7 +1734,7 @@ function goPart(next){ const g=curGenes(); if(!g) return; const was=!audio.pause
       r.append(a,n); el.appendChild(r) } };
   $('tune').addEventListener('change',()=>updSize());
   audio.addEventListener('ended',()=>{ if(audio.loop) return; const g=curGenes(); if(!g) return;
-    if(S.nextPos&&+$('dur').value<=0){ toast(L('Continuă cu etapa următoare','Continuing with the next part')); try{ goPart('auto') }catch(e){ toast(L('Nu am putut pregăti etapa următoare. Apasă „Etapa următoare” sau alege calitatea Standard.','Could not prepare the next part. Press “Next part” or choose Standard quality.')) } return }
+    if(S.nextPos&&+$('dur').value<=0){ toast(L('Continuă cu etapa următoare','Continuing with the next part')); try{ goPart('auto') }catch(e){ toast(L('Nu am putut pregăti etapa următoare. Apasă „Etapa următoare”.','Could not prepare the next part. Press “Next part”.')) } return }
     if($('loop').checked&&+$('dur').value<=0){ const keep=S.playing; if(S.pos){ S.pos=null; generate(g,true); S.playing=keep } else { try{audio.currentTime=0}catch(e){} const pp=audio.play(); if(pp&&pp.catch) pp.catch(()=>{}) } toast(L('Stiva s-a încheiat și reîncepe de la început','The stack has ended and starts again from the beginning')); return }
     const keep=S.playing;
     if(S.nextPos){ S.pos=S.nextPos; generate(g,false); S.playing=keep; toast(L('Etapa s-a încheiat. Apasă Redă când vrei să continui cu etapa următoare.','This part has ended. Press Play when you want to continue with the next part.')) }
