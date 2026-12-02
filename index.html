@@ -35,8 +35,8 @@ header .sub{font-size:12px;color:var(--muted)}
 .card h2{font-size:15px;margin:0 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:8px}
 .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#04202a;font-size:12px;font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:12px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:46px;text-align:center}
 button:active{transform:scale(.98)}
 button.sel{border-color:var(--acc);background:#0f3340;box-shadow:0 0 0 1px var(--acc) inset}
@@ -45,7 +45,7 @@ button.ghost{background:transparent}
 button.small{min-height:36px;padding:6px 10px;font-size:13px}
 button:disabled{opacity:.45}
 .big{font-size:17px;padding:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid4 .big{padding:10px 4px;font-size:14px}.grid4 .big .ico{font-size:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.grid4 .big{padding:10px 4px;font-size:14px}.grid4 .big .ico{font-size:24px}
 .domnote{font-size:13px;color:var(--muted);margin-top:8px}
 .big .ico{font-size:26px;display:block;margin-bottom:2px}
 input[type=text],input[type=search],select{width:100%;background:#0e1530;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;font-size:16px}
@@ -59,7 +59,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .target{display:flex;justify-content:space-between;gap:8px;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
 .target b{color:var(--acc)}
 .target .rm{min-height:28px;padding:0 9px;font-size:13px}
-.preset{border-left:6px solid var(--c);text-align:left}
+.preset{border-left:6px solid var(--c);text-align:left;min-width:0;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
 .preset small{display:block;color:var(--muted);font-size:12px}
 canvas{width:100%;height:190px;display:block;background:#070b18;border-radius:12px;border:1px solid var(--line)}
 audio{width:100%;margin-top:10px}
@@ -94,7 +94,7 @@ audio{width:100%;margin-top:10px}
 .subtabs{position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 2px;padding:4px;border-radius:14px;background:#0e1530;border:1px solid var(--line)}
 .subtabs button{min-height:42px;border:none!important;background:transparent;font-weight:700;font-size:15px;border-radius:10px!important}
 .subtabs button.sel{background:linear-gradient(135deg,#0e7490,#6d28d9);color:#fff}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .ocard{position:relative;background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:9px 40px 9px 10px;min-height:92px}
 .ocard b{color:var(--acc);font-size:14px}.ocard .on{font-size:12.5px;margin-top:1px}
 .ocard .od{font-size:11.5px;color:var(--muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -154,6 +154,8 @@ footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
 details summary{cursor:pointer;color:var(--muted);font-size:14px}
 @media (max-width:380px){.grid3{grid-template-columns:1fr 1fr}}
 .pcr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.pcr span:first-child{color:var(--muted)}.pcseq{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:#0e1530;border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px;color:#a5f3fc}.upb{display:flex;flex-direction:column;gap:6px;flex:none}
+html,body{overflow-x:hidden;max-width:100%}
+.pw{min-width:0}
 </style>
 </head>
 <body>
@@ -357,7 +359,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <details class="card">
   <summary>Cum funcționează</summary>
   <p style="font-size:14px;color:var(--muted)">Fiecare aminoacid are o masă moleculară. Aplicația transformă masa într-o frecvență (prin octave, inspirat de ideea „proteodiilor” a lui J. Sternheimer) și (în modul „Pentatonic calm”) o potrivește pe o gamă pentatonică, ca melodia să sune plăcut. În modul „Sternheimer” folosește tabelul de note din brevetul lui: glicina este La grav, 220 Hz, pe gama cromatică temperată. O stivă leagă mai multe secvențe una după alta. Sunetul se calculează direct pe telefon ca fișier WAV (44,1 kHz, 16-bit, mono), deci merge și fără internet.</p>
-  <p style="font-size:14px;color:var(--muted)">Aplicația folosește secvențele reale, complete, din baza de date UniProt, pentru 439 de proteine. Fiecare proteină se cântă de la primul la ultimul aminoacid, iar stivele lungi se împart în părți care continuă una după alta. Poți adăuga și alte proteine cu „Caută în UniProt”. Fiecare țintă are un cod de note: „stimulare” sau „inhibare” (tabelul în oglindă din brevetul lui Sternheimer), pe care îl poți schimba.</p>
+  <p style="font-size:14px;color:var(--muted)">Aplicația folosește secvențele reale, complete, din baza de date UniProt, pentru 519 de proteine. Fiecare proteină se cântă de la primul la ultimul aminoacid, iar stivele lungi se împart în părți care continuă una după alta. Poți adăuga și alte proteine cu „Caută în UniProt”. Fiecare țintă are un cod de note: „stimulare” sau „inhibare” (tabelul în oglindă din brevetul lui Sternheimer), pe care îl poți schimba.</p>
 </details>
 
 </div>
@@ -402,7 +404,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <details class="note" id="howto" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum să asculți</summary><p style="margin:10px 0 6px">Câteva sugestii simple, pornind de la metoda lui Joël Sternheimer, ca să te bucuri cât mai mult de fiecare ascultare.</p><ul style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Alege o singură temă pe sesiune. O stivă ascultată cu atenție face mai mult decât mai multe ascultate pe fugă.</li><li>Potrivit metodei lui Sternheimer, melodia unei proteine este secvența ei întreagă, de aceea este ideal să o asculți pe toată, de la început până la sfârșit. Dacă ai timp, ascultă stiva completă într-o singură sesiune, fie că are 30 sau 50 de minute. Dacă nu, parcurge-o pe etape de 10, 15 sau 20 de minute, câte una pe zi.</li><li>Stivele lungi, de 30–50 de minute, nu trebuie ascultate dintr-odată. La „Durată” alegi etape de 10, 15 sau 20 de minute. Nimic nu se taie și nimic nu se grăbește: aceeași melodie, în același tempo, împărțită în mai multe ascultări.</li><li>Aplicația ține minte la ce etapă ai rămas la fiecare stivă. Data viitoare apeși Redă și continui de acolo, până parcurgi toată secvența. Cu „De la început” o reiei oricând.</li><li>Adaptează ascultarea după programul tău. Poți face pauze oricând. Dacă nu te simți bine sau nu mai ai timp, oprește-te liniștit și continuă altă dată, de unde ai rămas.</li><li>Dacă ai timp și vrei totul într-o singură ascultare, alege „Stiva completă”: etapele curg una după alta, fără oprire. Variantele „Rapid” ×1,5, ×2, ×3 și ×4 redau toată stiva într-un ritm mai alert, cu notele încă ușor de distins.</li><li>Mai bine puțin în fiecare zi decât mult dintr-odată. Alege un moment fix, de exemplu dimineața sau seara.</li><li>Găsește un loc liniștit, stai comod, închide ochii și respiră lent. Lasă melodia să curgă fără să o analizezi.</li><li>Folosește căști sau un difuzor bun, la volum mic spre mediu, cât să fie plăcut.</li><li>Ghidează-te după cum te simți. Cât timp melodia îți place, ascult-o. Când simți că e destul, fă o pauză și revino altă dată. Așa recomanda și Sternheimer.</li><li>Pentru sunetul cel mai apropiat de metoda originală, păstrează acordul „Sternheimer” și alege un timbru curat: Sinus, Flaut sau Cald.</li><li>Pentru plante și animale, pune sunetul la un difuzor, la volum mic, câteva minute pe zi.</li><li>Poți nota într-un jurnal ce ai ascultat și cum te-ai simțit, ca să vezi ce ți se potrivește.</li><li>Folosește aplicația alături de un stil de viață sănătos și de tratamentul recomandat de medic.</li></ul></details>
 <details class="note" id="legal" style="margin-top:14px"><summary style="cursor:pointer;color:var(--acc)"><b>Notă:</b> <span style="font-weight:400;color:#d9d0ff">instrument experimental, nu înlocuiește tratamentul medical</span></summary><div style="margin-top:8px">Proteodyne este un instrument experimental de sunet, inspirat de cercetările lui Joël Sternheimer despre „proteodii”. Ipoteza lui este că o melodie construită din secvența de aminoacizi a unei proteine ar putea stimula, țintit, producerea acelei proteine în organism. Ipoteza nu este dovedită științific: aplicația nu are efect terapeutic demonstrat și nu înlocuiește tratamentul sau sfatul medicului ori al medicului veterinar. Fiecare o folosește pe propria răspundere. Ascultă la volum moderat.</div></details>
 <button class="small footlink" id="inst-foot"><span data-ic="phone"></span> Cum instalez aplicația pe telefon</button>
-<footer>Proteodyne <span style="opacity:.6">v39</span> • instrument experimental de sunet și relaxare • nu este un dispozitiv medical<br>Secvențe de proteine: <a href="https://www.uniprot.org" target="_blank" rel="noopener" style="color:var(--acc)">UniProt</a> (licență CC BY 4.0)<br>Contact: <a href="mailto:proteodyne@gmail.com" style="color:var(--acc)">proteodyne@gmail.com</a></footer>
+<footer>Proteodyne <span style="opacity:.6">v40</span> • instrument experimental de sunet și relaxare • nu este un dispozitiv medical<br>Secvențe de proteine: <a href="https://www.uniprot.org" target="_blank" rel="noopener" style="color:var(--acc)">UniProt</a> (licență CC BY 4.0)<br>Contact: <a href="mailto:proteodyne@gmail.com" style="color:var(--acc)">proteodyne@gmail.com</a></footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="pc" hidden><div class="sheet-in"><div class="sheet-top"><button class="small" id="pc-back">← Înapoi</button><b style="flex:1;align-self:center;text-align:center">Fișa proteinei</b></div><div id="pc-body"></div></div></div>
