@@ -357,7 +357,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
 <details class="card">
   <summary>Cum funcționează</summary>
   <p style="font-size:14px;color:var(--muted)">Fiecare aminoacid are o masă moleculară. Aplicația transformă masa într-o frecvență (prin octave, inspirat de ideea „proteodiilor” a lui J. Sternheimer) și (în modul „Pentatonic calm”) o potrivește pe o gamă pentatonică, ca melodia să sune plăcut. În modul „Sternheimer” folosește tabelul de note din brevetul lui: glicina este La grav, 220 Hz, pe gama cromatică temperată. O stivă leagă mai multe secvențe una după alta. Sunetul se calculează direct pe telefon ca fișier WAV (44,1 kHz, 16-bit, mono), deci merge și fără internet.</p>
-  <p style="font-size:14px;color:var(--muted)">Aplicația folosește secvențele reale, complete, din baza de date UniProt, pentru 439 de proteine. Fiecare proteină se cântă de la primul la ultimul aminoacid, iar stivele lungi se împart în părți care continuă una după alta. Poți adăuga și alte proteine cu „Caută în UniProt”. Fiecare țintă are un cod de note: „stimulare” sau „inhibare” (tabelul în oglindă din brevetul lui Sternheimer), pe care îl poți schimba.</p>
+  <p style="font-size:14px;color:var(--muted)">Aplicația folosește secvențele reale, complete, din baza de date UniProt, pentru 519 de proteine. Fiecare proteină se cântă de la primul la ultimul aminoacid, iar stivele lungi se împart în părți care continuă una după alta. Poți adăuga și alte proteine cu „Caută în UniProt”. Fiecare țintă are un cod de note: „stimulare” sau „inhibare” (tabelul în oglindă din brevetul lui Sternheimer), pe care îl poți schimba.</p>
 </details>
 
 </div>
@@ -426,6 +426,31 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
   <button class="small primary" id="bar-play">▶ Redă</button>
 </div></div>
 
+<script>
+/* Plasă de siguranță: dacă pornirea eșuează, arată eroarea și un buton de reparare */
+(function(){
+  var shown=false;
+  window.pdFail=function(msg){
+    if(shown) return; shown=true;
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#3b0d18;color:#fff;border:1px solid #f87171;border-radius:14px;padding:12px 14px;font:14px/1.4 system-ui,sans-serif';
+    d.innerHTML='<b>Aplicația nu s-a încărcat complet.</b><br><small style="opacity:.8">'+String(msg||'').replace(/[<>&]/g,'').slice(0,200)+'</small><br>';
+    var b=document.createElement('button'); b.textContent='Repară și reîncarcă';
+    b.style.cssText='margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:#f87171;color:#000;font-weight:700';
+    b.onclick=function(){pdRepair()}; d.appendChild(b);
+    (document.body||document.documentElement).appendChild(d);
+  };
+  window.pdRepair=function(){
+    var p=[];
+    try{['pd_pos','proteodyne.chat.v1'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    try{if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+    try{if(window.caches) p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+    Promise.all(p).catch(function(){}).then(function(){location.href=location.pathname+'?r='+Date.now()});
+  };
+  window.addEventListener('error',function(e){ var t=e&&e.target; if(t&&t.tagName){ if(t.tagName==='SCRIPT'&&/app\.js/.test(t.src||'')) pdFail('Nu s-a putut descărca codul aplicației.'); return } if(!window.PD_READY) pdFail(e&&e.message)},true);
+  window.addEventListener('load',function(){ setTimeout(function(){ if(!window.PD_READY) pdFail('Pornirea nu s-a terminat.') },1500) });
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
