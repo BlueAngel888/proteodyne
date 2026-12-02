@@ -285,46 +285,18 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
   <button class="primary" id="np-play" style="width:100%;margin-top:8px;font-size:17px;padding:13px">▶ Redă</button>
   <audio id="audio" controls playsinline preload="auto" style="margin-top:8px"></audio>
   <div class="sizeinfo" id="plan-info"></div>
-  <div class="grid2" style="margin-top:6px">
-    <div style="display:none"><label class="lbl">Tempo: <b id="bpm-v">84</b> BPM</label><input type="range" id="bpm" min="50" max="140" value="84"></div>
-    <div style="display:none"><label class="lbl">Volum: <b id="vol-v">80</b>%</label><input type="range" id="vol" min="10" max="100" value="80"></div>
-    <div><label class="lbl">Timbru</label>
-      <select id="timbre">
-        <option value="sinus" selected>Blând</option>
-        <option value="cald">Cald</option>
-        <option value="flaut">Flaut armonic</option>
-        <option value="clopot">Clopot moale</option>
-        <option value="pad">Pad ambiental</option>
-        <option value="handpan">Handpan</option>
-        <option value="bol">Bol tibetan</option>
-      </select></div>
-    <div><label class="lbl">Durată</label>
-      <select id="dur">
-        <option value="300">Etape 5 min</option>
-        <option value="600" selected>Etape 10 min</option>
-        <option value="900">Etape 15 min</option>
-        <option value="1200">Etape 20 min</option>
-        <option value="0">Stiva completă</option>
-        <option value="-1.5">Rapid ×1,5</option>
-        <option value="-2">Rapid ×2</option>
-        <option value="-3">Rapid ×3</option>
-        <option value="-4">Rapid ×4</option>
-      </select></div>
-  </div>
-  <div class="grid2" style="margin-top:6px">
-    <div><label class="lbl">Acord (ton)</label>
-      <select id="tune">
-        <option value="stern" selected>Sternheimer</option>
-        <option value="penta">Pentatonic calm</option>
-      </select></div>
-    <div><label class="lbl">Calitate sunet</label>
+  <div style="margin-top:8px"><label class="lbl" for="bpm">Viteză: <b id="bpm-v">252</b> BPM (×<b id="bpm-x">3</b>)</label><input type="range" id="bpm" min="252" max="504" step="6" value="252" style="width:100%"></div>
+  <div style="display:none"><label class="lbl">Volum: <b id="vol-v">80</b>%</label><input type="range" id="vol" min="10" max="100" value="80">
+    <select id="timbre"><option value="sinus" selected>Blând</option></select>
+    <select id="dur"><option value="0" selected>Stiva completă</option></select>
+    <select id="tune"><option value="stern" selected>Sternheimer</option></select>
+    <input type="checkbox" id="loop"></div>
+  <div style="margin-top:6px"><label class="lbl">Calitate sunet</label>
       <select id="qual">
         <option value="std">Standard 16-bit</option>
         <option value="hi" selected>Studio 24-bit</option>
       </select></div>
-  </div>
   <div class="sizeinfo" id="size-info"></div>
-  <label class="lbl"><input type="checkbox" id="loop"> Repetă continuu</label>
   <label class="lbl"><input type="checkbox" id="drone" checked> Fundal armonic (dronă)</label>
   <div class="grid3" style="margin-top:8px">
     <button id="btn-test" class="small">Test sunet</button>
@@ -398,8 +370,8 @@ details summary{cursor:pointer;color:var(--muted);font-size:14px}
   </section>
 </div>
 
-<details class="note" id="howuse" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum se folosește aplicația</summary><ol style="margin:10px 0 0;padding-left:22px;display:grid;gap:8px"><li>Alege o stivă: din Predefinite (pe teme), din Custom (îți construiești tu una) sau scrie ce cauți în Asistent.</li><li>Apasă Redă. Sunetul se pregătește singur în câteva secunde, apoi butonul devine Pauză.</li><li>Deasupra playerului vezi ce se redă și calitatea sunetului. Sub el vezi etapa curentă și proteinele care se cântă.</li><li>Stivele lungi sunt împărțite în etape. Când o etapă se termină, apeși Redă pentru următoarea. Aplicația ține minte unde ai rămas.</li><li>La Durată alegi etape de 5, 10, 15 sau 20 de minute, „Stiva completă” fără oprire, sau „Rapid”: toată stiva de 1,5, 2, 3 sau 4 ori mai repede.</li><li>Semnul ? îți explică ce face o stivă sau o proteină. Semnul + pune stiva în Combinație, ca să asculți mai multe una după alta.</li><li>Dă stivei un nume și apasă „Salvează stiva”. O găsești apoi la „Stivele mele”.</li><li>Cu Export .wav sau „Salvează / Trimite” păstrezi sunetul ca fișier, ca să îl asculți și în afara aplicației.</li></ol></details>
-<details class="note" id="howto" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum să asculți</summary><p style="margin:10px 0 6px">Câteva sugestii simple, pornind de la metoda lui Joël Sternheimer, ca să te bucuri cât mai mult de fiecare ascultare.</p><ul style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Alege o singură temă pe sesiune. O stivă ascultată cu atenție face mai mult decât mai multe ascultate pe fugă.</li><li>Potrivit metodei lui Sternheimer, melodia unei proteine este secvența ei întreagă, de aceea este ideal să o asculți pe toată, de la început până la sfârșit. Dacă ai timp, ascultă stiva completă într-o singură sesiune, fie că are 30 sau 50 de minute. Dacă nu, parcurge-o pe etape de 10, 15 sau 20 de minute, câte una pe zi.</li><li>Stivele lungi, de 30–50 de minute, nu trebuie ascultate dintr-odată. La „Durată” alegi etape de 10, 15 sau 20 de minute. Nimic nu se taie și nimic nu se grăbește: aceeași melodie, în același tempo, împărțită în mai multe ascultări.</li><li>Aplicația ține minte la ce etapă ai rămas la fiecare stivă. Data viitoare apeși Redă și continui de acolo, până parcurgi toată secvența. Cu „De la început” o reiei oricând.</li><li>Adaptează ascultarea după programul tău. Poți face pauze oricând. Dacă nu te simți bine sau nu mai ai timp, oprește-te liniștit și continuă altă dată, de unde ai rămas.</li><li>Dacă ai timp și vrei totul într-o singură ascultare, alege „Stiva completă”: etapele curg una după alta, fără oprire. Variantele „Rapid” ×1,5, ×2, ×3 și ×4 redau toată stiva într-un ritm mai alert, cu notele încă ușor de distins.</li><li>Mai bine puțin în fiecare zi decât mult dintr-odată. Alege un moment fix, de exemplu dimineața sau seara.</li><li>Găsește un loc liniștit, stai comod, închide ochii și respiră lent. Lasă melodia să curgă fără să o analizezi.</li><li>Folosește căști sau un difuzor bun, la volum mic spre mediu, cât să fie plăcut.</li><li>Ghidează-te după cum te simți. Cât timp melodia îți place, ascult-o. Când simți că e destul, fă o pauză și revino altă dată. Așa recomanda și Sternheimer.</li><li>Pentru sunetul cel mai apropiat de metoda originală, păstrează acordul „Sternheimer” și alege un timbru curat: Sinus, Flaut sau Cald.</li><li>Pentru plante și animale, pune sunetul la un difuzor, la volum mic, câteva minute pe zi.</li><li>Poți nota într-un jurnal ce ai ascultat și cum te-ai simțit, ca să vezi ce ți se potrivește.</li><li>Folosește aplicația alături de un stil de viață sănătos și de tratamentul recomandat de medic.</li></ul></details>
+<details class="note" id="howuse" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum se folosește aplicația</summary><ol style="margin:10px 0 0;padding-left:22px;display:grid;gap:8px"><li>Alege o stivă: din Predefinite (pe teme), din Custom (îți construiești tu una) sau scrie ce cauți în Asistent.</li><li>Apasă Redă. Sunetul se pregătește singur în câteva secunde, apoi butonul devine Pauză.</li><li>Deasupra playerului vezi ce se redă și calitatea sunetului. Sub el vezi etapa curentă și proteinele care se cântă.</li><li>Stivele lungi se redau în părți de cel mult 10 minute, care continuă singure una după alta. Aplicația ține minte unde ai rămas.</li><li>Cu bara „Viteză” alegi ritmul: de la 252 BPM, cam 4 note pe secundă, până la 504 BPM, de două ori mai repede.</li><li>Semnul ? îți explică ce face o stivă sau o proteină. Semnul + pune stiva în Combinație, ca să asculți mai multe una după alta.</li><li>Dă stivei un nume și apasă „Salvează stiva”. O găsești apoi la „Stivele mele”.</li><li>Cu Export .wav sau „Salvează / Trimite” păstrezi sunetul ca fișier, ca să îl asculți și în afara aplicației.</li></ol></details>
+<details class="note" id="howto" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;color:var(--acc)">Cum să asculți</summary><p style="margin:10px 0 6px">Câteva sugestii simple, pornind de la metoda lui Joël Sternheimer, ca să te bucuri cât mai mult de fiecare ascultare.</p><ul style="margin:0;padding-left:20px;display:grid;gap:8px"><li>Alege o singură temă pe sesiune. O stivă ascultată cu atenție face mai mult decât mai multe ascultate pe fugă.</li><li>Potrivit metodei lui Sternheimer, melodia unei proteine este secvența ei întreagă, de aceea este ideal să o asculți pe toată, de la început până la sfârșit. Dacă nu ai timp pentru toată stiva, oprește-te oricând și continuă altă dată, de unde ai rămas.</li><li>Stivele lungi se redau în părți de cel mult 10 minute, care continuă singure una după alta. Nimic nu se taie: aceeași melodie, împărțită doar pentru player.</li><li>Aplicația ține minte la ce etapă ai rămas la fiecare stivă. Data viitoare apeși Redă și continui de acolo, până parcurgi toată secvența. Cu „De la început” o reiei oricând.</li><li>Adaptează ascultarea după programul tău. Poți face pauze oricând. Dacă nu te simți bine sau nu mai ai timp, oprește-te liniștit și continuă altă dată, de unde ai rămas.</li><li>Viteza pornește de la 252 BPM, adică aproximativ 4 note pe secundă. Cu bara „Viteză” poți urca până la 504 BPM, de două ori mai repede, cu notele încă ușor de distins.</li><li>Mai bine puțin în fiecare zi decât mult dintr-odată. Alege un moment fix, de exemplu dimineața sau seara.</li><li>Găsește un loc liniștit, stai comod, închide ochii și respiră lent. Lasă melodia să curgă fără să o analizezi.</li><li>Folosește căști sau un difuzor bun, la volum mic spre mediu, cât să fie plăcut.</li><li>Ghidează-te după cum te simți. Cât timp melodia îți place, ascult-o. Când simți că e destul, fă o pauză și revino altă dată. Așa recomanda și Sternheimer.</li><li>Pentru plante și animale, pune sunetul la un difuzor, la volum mic, câteva minute pe zi.</li><li>Poți nota într-un jurnal ce ai ascultat și cum te-ai simțit, ca să vezi ce ți se potrivește.</li><li>Folosește aplicația alături de un stil de viață sănătos și de tratamentul recomandat de medic.</li></ul></details>
 <details class="note" id="legal" style="margin-top:14px"><summary style="cursor:pointer;color:var(--acc)"><b>Notă:</b> <span style="font-weight:400;color:#d9d0ff">instrument experimental, nu înlocuiește tratamentul medical</span></summary><div style="margin-top:8px">Proteodyne este un instrument experimental de sunet, inspirat de cercetările lui Joël Sternheimer despre „proteodii”. Ipoteza lui este că o melodie construită din secvența de aminoacizi a unei proteine ar putea stimula, țintit, producerea acelei proteine în organism. Ipoteza nu este dovedită științific: aplicația nu are efect terapeutic demonstrat și nu înlocuiește tratamentul sau sfatul medicului ori al medicului veterinar. Fiecare o folosește pe propria răspundere. Ascultă la volum moderat.</div></details>
 <button class="small footlink" id="inst-foot"><span data-ic="phone"></span> Cum instalez aplicația pe telefon</button>
 <footer>Proteodyne • instrument experimental de sunet și relaxare • nu este un dispozitiv medical<br>Secvențe de proteine: <a href="https://www.uniprot.org" target="_blank" rel="noopener" style="color:var(--acc)">UniProt</a> (licență CC BY 4.0)<br>Contact: <a href="mailto:proteodyne@gmail.com" style="color:var(--acc)">proteodyne@gmail.com</a></footer>
