@@ -588,16 +588,20 @@ function renderPresets(){
   const row=$('preset-row'); row.innerHTML='';
   PRESETS.filter(p=>p.dom===S.dom&&(p.dom!=='om'||!p.x||(S.sex?p.x===S.sex:!S.sexSet))&&(!curGrp||p.grp===curGrp)).forEach(p=>{
     const b=document.createElement('button'); b.className='preset'; b.style.setProperty('--c',p.c);
-    const ex=(S.sex&&!p.x&&p.dom==='om'&&p.grp!==7&&SEX_ADD[S.sex][p.grp])||[]; b.innerHTML='<span style="color:'+p.c+';font-weight:700'+(/[^\s-]{14,}/.test(tr(p.n))?';font-size:.7em':/[^\s-]{11,}/.test(tr(p.n))?';font-size:.8em':'')+'">'+esc(p.n)+'</span>'+(themeOf(p)?'<small class="pt">'+esc(themeOf(p))+'</small>':'')+'<small>'+p.g.join(' · ')+(ex.length?' <b style="color:var(--acc)">+ '+ex.join(' · ')+'</b>':'')+'</small>';
+    const ex=(S.sex&&!p.x&&p.dom==='om'&&p.grp!==7&&SEX_ADD[S.sex][p.grp])||[]; b.innerHTML='<span style="color:'+p.c+';font-weight:700'+(/[^\s-]{14,}/.test(tr(p.n))?';font-size:.7em':/[^\s-]{11,}/.test(tr(p.n))?';font-size:.8em':'')+'">'+esc(p.n)+'</span>'+(themeOf(p)?'<small class="pt">'+esc(themeOf(p))+'</small>':'')+'<small class="pd">'+fmt(stackSeconds(presetStack(p).genes,+$('bpm').value||252))+' min</small><small>'+p.g.join(' · ')+(ex.length?' <b style="color:var(--acc)">+ '+ex.join(' · ')+'</b>':'')+'</small>';
     b.onclick=()=>{setStack(presetStack(p)); applyMood(p.m,isKid(p))};
     const w=document.createElement('div'); w.className='pw';
     const q=document.createElement('button'); q.className='small qbtn'; q.textContent='?'; q.setAttribute('aria-label','Explicație '+p.n);
     q.onclick=e=>{e.stopPropagation(); openSheet(p)};
     const ad=document.createElement('button'); ad.className='small abtn'; ad.textContent='+'; ad.setAttribute('aria-label','Adaugă în combinație '+p.n);
     ad.onclick=e=>{e.stopPropagation(); const st=presetStack(p); st.syn=p.syn; addToMix(st)};
-    w.append(b,q,ad); row.appendChild(w);
+    const pl=document.createElement('button'); pl.className='small cbtn'; pl.dataset.n=p.n; pl.textContent='▶'; pl.setAttribute('aria-label',L('Redă / Pauză ','Play / Pause ')+p.n);
+    pl.onclick=e=>{e.stopPropagation(); const st=presetStack(p); if(!(S.stack&&S.stack.name===st.name&&S.stack.genes&&S.stack.genes.join(',')===st.genes.join(','))){ setStack(st); applyMood(p.m,isKid(p)) } smartPlay('stack'); cardUpd()};
+    w.append(b,q,ad,pl); row.appendChild(w);
   });
+  cardUpd();
 }
+function cardUpd(){ const a=document.getElementById('audio'), on=a&&!a.paused&&S.playing&&S.playing!=='mix'&&S.playing!=='test'?S.playing.name:null; document.querySelectorAll('.cbtn').forEach(b=>{b.textContent=(on&&b.dataset.n===on)?'❚❚':'▶'}) }
 // „Încarcă + preset potrivit”: tempo mic seara/relaxare, tempo alert la focus/energie. Rămâne control manual.
 function applyMood(m,kid){
   if(!m) return; const k=MOOD[m]; const adj=kid?-6:({copil:-6,adult:0,senior:-8}[S.age]||0);
@@ -1347,7 +1351,7 @@ function buildNotes(genes,bpm,targetSec,start){
   }
   return {notes,total:t+beat,plan,next};
 }
-function stackSeconds(genes,bpm){const beat=60/bpm; let d=0; genes.forEach(g=>{const q=seqFor(g); d+=beat; for(let k=0;k<q.length;k++){const aa=q[k]; if(aaFreq(aa,false)) d+=beat*(('LIVFMWY'.includes(aa))?1.5:(('GAS'.includes(aa))?0.75:1))}}); return d}
+function stackSeconds(genes,bpm){const beat=60/bpm; let d=0; genes.forEach(g=>{const q=seqFor(g); d+=beat; for(let k=0;k<q.length;k++){const aa=q[k]; if(aaFreq(aa,false)) d+=beat}}); return d}
 function synth(genes,opt,start){
   const _b=buildNotes(genes,opt.bpm,opt.dur,start), {notes,total,plan,next}=_b; S.plan=plan; S.nextPos=next; if(_b.k>1) opt=Object.assign({},opt,{bpm:opt.bpm*_b.k});
   const n=Math.ceil(total*SR), buf=new Float32Array(n);
@@ -1742,7 +1746,8 @@ function liveRegen(){
   toast(L('Setare aplicată pe sunet','Setting applied to the sound'));
 }
 ['tune','timbre','dur','qual'].forEach(id=>$(id).addEventListener('change',liveRegen));
-$('bpm').addEventListener('change',()=>{updSize(); liveRegen()});
+$('bpm').addEventListener('change',()=>{updSize(); liveRegen(); renderPresets()});
+['play','pause','ended'].forEach(ev=>audio.addEventListener(ev,()=>cardUpd()));
 /* ================== GHID DE INSTALARE ================== */
 (function(){
   const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true, st=store();
