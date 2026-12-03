@@ -601,7 +601,7 @@ function renderPresets(){
 // „Încarcă + preset potrivit”: tempo mic seara/relaxare, tempo alert la focus/energie. Rămâne control manual.
 function applyMood(m,kid){
   if(!m) return; const k=MOOD[m]; const adj=kid?-6:({copil:-6,adult:0,senior:-8}[S.age]||0);
-  $('drone').checked=k.drone; if(kid||S.age==='copil') $('vol').value=Math.min(+$('vol').value,45); syncLabels();
+  if(kid||S.age==='copil') $('vol').value=Math.min(+$('vol').value,45); syncLabels();
 }
 function guessMood(genes){
   const calm=['MTNR1A','GABRA1','OXT','ASMT','PER2','HTR1A','NPY','PENK'], alert=['PGC1A','AMPK','SIRT3','CHAT','TH','HCRT','COMT','ACTN3'];
