@@ -1079,7 +1079,9 @@ PRESETS.forEach(p=>{if(p.dom==='om'&&p.grp===2) p.grp=20});
 let curGrp=0;
 function renderGroups(){
   const r=$('grp-row'); r.innerHTML='';
-  (S.dom==='om'?[0,8,1,20,21,22,23,24,3,19,11,13,14,15,18,17,16,10,4,5,6,7,9]:domGroups().map((_,i)=>i)).forEach(i=>{const g=domGroups()[i]; if(g==null) return; const b=document.createElement('button'); b.innerHTML=(GRP_ICON[S.dom]&&GRP_ICON[S.dom][i]?ic(GRP_ICON[S.dom][i]):'')+esc(tr(GRP_SHORT[g]||g)); if(i===curGrp)b.classList.add('sel'); b.onclick=()=>{curGrp=i;renderGroups();renderPresets()}; r.appendChild(b)});
+  const order=(S.dom==='om'?[8,1,20,21,22,23,24,3,19,11,13,14,15,18,17,16,10,4,5,6,7,9]:domGroups().map((_,i)=>i).filter(i=>i>0)).filter(i=>domGroups()[i]!=null);
+  if(!order.includes(curGrp)) curGrp=order[0];
+  order.forEach(i=>{const g=domGroups()[i]; if(g==null) return; const b=document.createElement('button'); b.innerHTML=(GRP_ICON[S.dom]&&GRP_ICON[S.dom][i]?ic(GRP_ICON[S.dom][i]):'')+esc(tr(GRP_SHORT[g]||g)); if(i===curGrp)b.classList.add('sel'); b.onclick=()=>{curGrp=i;renderGroups();renderPresets()}; r.appendChild(b)});
 }
 
 /* ================== CE CAUTĂ OAMENII (teme anonime, comune) ================== */
