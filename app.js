@@ -1361,7 +1361,8 @@ function buildNotes(genes,bpm,targetSec,start){
   }
   return {notes,total:t+beat,plan,next};
 }
-function stackSeconds(genes,bpm){const beat=60/bpm; let d=0; genes.forEach(g=>{const q=seqFor(g); d+=beat; for(let k=0;k<q.length;k++){const aa=q[k]; if(aaFreq(aa,false)) d+=beat}}); return d}
+const _NC={}; function noteCount(g){const q=seqFor(g), key=g+':'+q.length; let n=_NC[key]; if(n==null){n=0; for(let k=0;k<q.length;k++){ if(STERN[q[k]]!=null) n++ } _NC[key]=n} return n}
+function stackSeconds(genes,bpm){const beat=60/bpm; let d=0; genes.forEach(g=>{d+=beat*(1+noteCount(g))}); return d}
 function synth(genes,opt,start){
   const _b=buildNotes(genes,opt.bpm,opt.dur,start), {notes,total,plan,next}=_b; S.plan=plan; S.nextPos=next; if(_b.k>1) opt=Object.assign({},opt,{bpm:opt.bpm*_b.k});
   const n=Math.ceil(total*SR), buf=new Float32Array(n);
